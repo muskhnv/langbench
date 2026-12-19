@@ -1,0 +1,105 @@
+error[E0107]: type alias takes 1 generic argument but 2 generic arguments were supplied
+   --> main.rs:320:33
+    |
+320 | fn pow_rat(a: &Rat, b: &Rat) -> Result<Rat, String> {
+    |                                 ^^^^^^    -------- help: remove the unnecessary generic argument
+    |                                 |
+    |                                 expected 1 generic argument
+
+error[E0107]: type alias takes 1 generic argument but 2 generic arguments were supplied
+   --> main.rs:530:51
+    |
+530 | fn eval(e: &Expr, vars: &HashMap<String, Rat>) -> Result<Rat, String> {
+    |                                                   ^^^^^^    -------- help: remove the unnecessary generic argument
+    |                                                   |
+    |                                                   expected 1 generic argument
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:321:81
+    |
+321 |     if !(b.den.len() == 1 && b.den[0] == 1) { return Err("non-integer exponent".into()); }
+    |                                                                                 ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:322:99
+    |
+322 |     if b.num.len() > 1 || (b.num.len() == 1 && b.num[0] > 1000) { return Err("exponent too large".into()); }
+    |                                                                                                   ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:325:66
+    |
+325 |     if b.neg && a.num.is_empty() { return Err("division by zero".into()); }
+    |                                                                  ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0308]: `match` arms have incompatible types
+   --> main.rs:533:25
+    |
+531 | /     match e {
+532 | |         Expr::Num(r) => Ok(r.clone()),
+    | |                         ------------- this is found to be of type `std::result::Result<Rat, std::io::Error>`
+533 | |         Expr::Var(n) => vars.get(n).cloned().ok_or_else(|| format!("undefined variable {}", n)),
+    | |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Rat, Error>`, found `Result<Rat, String>`
+534 | |         Expr::Neg(x) => Ok(neg_rat(&eval(x, vars)?)),
+...   |
+562 | |     }
+    | |_____- `match` arms have incompatible types
+    |
+    = note: expected enum `Result<_, std::io::Error>`
+               found enum `Result<_, String>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:543:66
+    |
+543 |                     if b.num.is_empty() { Err("division by zero".into()) } else { Ok(div_rat(&a, &b)) }
+    |                                                                  ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0308]: mismatched types
+   --> main.rs:590:62
+    |
+590 |             Err(m) => { out.push_str("ERROR "); out.push_str(&m); out.push('\n'); }
+    |                                                     -------- ^^ expected `&str`, found `&Error`
+    |                                                     |
+    |                                                     arguments to this method are incorrect
+    |
+    = note: expected reference `&str`
+               found reference `&std::io::Error`
+note: method defined here
+   --> /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/string.rs:1126:11
+
+error: aborting due to 8 previous errors
+
+Some errors have detailed explanations: E0107, E0277, E0308.
+For more information about an error, try `rustc --explain E0107`.

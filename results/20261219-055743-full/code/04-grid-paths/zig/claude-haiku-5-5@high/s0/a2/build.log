@@ -1,0 +1,11 @@
+main.zig:112:28: error: enum 'os.linux.E__enum_30' has no member named 'init'
+        if (std.os.linux.E.init(rc) != .SUCCESS) return error.WriteFailed;
+                           ^~~~
+/opt/zig/lib/std/os/linux.zig:4156:13: note: enum declared here
+    else => enum(u16) {
+            ^~~~
+referenced by:
+    callMain [inlined]: /opt/zig/lib/std/start.zig:788:64
+    callMainWithArgs [inlined]: /opt/zig/lib/std/start.zig:729:20
+    posixCallMainAndExit: /opt/zig/lib/std/start.zig:681:38
+    2 reference(s) hidden; use '-freference-trace=5' to see all references

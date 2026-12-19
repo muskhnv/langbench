@@ -1,0 +1,4 @@
+main.zig:185:13: error: name shadows primitive 'i2'
+        var i2: usize = 0;
+            ^~
+main.zig:185:13: note: consider using @"i2" to disambiguate

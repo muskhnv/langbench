@@ -1,0 +1,10 @@
+main.zig:743:28: error: root source file struct 'posix' has no member named 'write'
+        const n = std.posix.write(1, s[off..]) catch return;
+                  ~~~~~~~~~^~~~~~
+/opt/zig/lib/std/posix.zig:1:1: note: struct declared here
+//! POSIX API layer.
+^~~~~~~~~~~~~~~~~~~~
+referenced by:
+    flushOut: main.zig:749:13
+    main: main.zig:833:13
+    5 reference(s) hidden; use '-freference-trace=7' to see all references

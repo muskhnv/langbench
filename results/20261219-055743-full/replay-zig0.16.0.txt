@@ -1,0 +1,8 @@
+Zig 0.16.0, code written for Zig 0.17.1
+claude-haiku-5-5@high: first attempts passing 8/48 -> 10/48   {'compile_error': 31, 'pass': 10, 'no_code': 6, 'runtime_error': 1}
+claude-opus-5-5@high: first attempts passing 43/48 -> 46/48   {'pass': 46, 'compile_error': 1, 'no_code': 1}
+   26  root source file struct 'posix' has no member named 'write'
+    3  root source file struct 'fs' has no member named 'File'
+    1  type 'u6' cannot represent integer value '64'
+    1  name shadows primitive 'u0'
+    1  local variable is never mutated

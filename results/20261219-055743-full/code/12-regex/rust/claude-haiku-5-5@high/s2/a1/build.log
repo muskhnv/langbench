@@ -1,0 +1,96 @@
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:324:5
+    |
+324 |     gen: u64,
+    |     ^^^ expected identifier, found reserved keyword
+    |
+help: escape `gen` to use it as an identifier
+    |
+324 |     r#gen: u64,
+    |     ++
+
+error: expected `{`, found `mark`
+   --> main.rs:334:9
+    |
+334 |         mark[p] = gen;
+    |         ^^^^ expected `{`
+    |
+note: the `if` expression is missing a block after this condition
+   --> main.rs:331:12
+    |
+331 |           if mark[p] == gen {
+    |  ____________^
+332 | |             continue;
+333 | |         }
+    | |_________^
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:348:5
+    |
+346 | struct Sim {
+    |        --- while parsing this struct
+347 |     mark: Vec<u64>,
+348 |     gen: u64,
+    |     ^^^ expected identifier, found reserved keyword
+    |
+help: escape `gen` to use it as an identifier
+    |
+348 |     r#gen: u64,
+    |     ++
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:356:9
+    |
+356 |     sim.gen += 1;
+    |         ^^^ expected identifier, found reserved keyword
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:357:35
+    |
+357 |     add(insts, &mut sim.mark, sim.gen, &mut sim.clist, &mut sim.stack, 0);
+    |                                   ^^^ expected identifier, found reserved keyword
+    |
+help: escape `gen` to use it as an identifier
+    |
+357 |     add(insts, &mut sim.mark, sim.r#gen, &mut sim.clist, &mut sim.stack, 0);
+    |                                   ++
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:363:13
+    |
+363 |         sim.gen += 1;
+    |             ^^^ expected identifier, found reserved keyword
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:364:21
+    |
+364 |         let g = sim.gen;
+    |                     ^^^ expected identifier, found reserved keyword
+    |
+help: escape `gen` to use it as an identifier
+    |
+364 |         let g = sim.r#gen;
+    |                     ++
+
+error: expected identifier, found reserved keyword `gen`
+   --> main.rs:413:21
+    |
+413 |                     gen: 0,
+    |                     ^^^ expected identifier, found reserved keyword
+    |
+help: escape `gen` to use it as an identifier
+    |
+413 |                     r#gen: 0,
+    |                     ++
+
+error[E0658]: gen blocks are experimental
+   --> main.rs:331:23
+    |
+331 |         if mark[p] == gen {
+    |                       ^^^
+    |
+    = note: see issue #117078 <https://github.com/rust-lang/rust/issues/117078> for more information
+
+error: aborting due to 9 previous errors
+
+For more information about this error, try `rustc --explain E0658`.

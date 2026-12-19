@@ -1,0 +1,126 @@
+{
+  "created": "20261219-055743-full",
+  "harness_version": "0.1.0",
+  "models": [
+    "claude-opus-5-5@high",
+    "claude-haiku-5-5@high"
+  ],
+  "model_specs": [
+    {
+      "spec": "claude-opus-5-5",
+      "effort": "high"
+    },
+    {
+      "spec": "claude-haiku-5-5",
+      "effort": "high"
+    }
+  ],
+  "thinking": "model default (adaptive on current Claude models)",
+  "samples": 3,
+  "max_attempts": 3,
+  "jobs": 6,
+  "tasks": [
+    "01-word-freq",
+    "02-brackets",
+    "03-expr-eval",
+    "04-grid-paths",
+    "05-lru-cache",
+    "06-intervals",
+    "07-bank-ledger",
+    "08-csv-stats",
+    "09-topo-order",
+    "10-big-multiply",
+    "11-mini-interp",
+    "12-regex",
+    "13-json-canon",
+    "14-fs-tree",
+    "15-rational-calc",
+    "16-calendar"
+  ],
+  "task_fingerprints": {
+    "01-word-freq": "37a8698a7dbdabc4",
+    "02-brackets": "b581624a98222789",
+    "03-expr-eval": "66cc261c4facea03",
+    "04-grid-paths": "eea9ffb05fb3d28d",
+    "05-lru-cache": "51acc8416aeb1c70",
+    "06-intervals": "2fc5a07b9145c72f",
+    "07-bank-ledger": "81757509969c24f8",
+    "08-csv-stats": "fbbe95416fff47da",
+    "09-topo-order": "47f94f15b1b64c63",
+    "10-big-multiply": "fe0e1411c16f3d95",
+    "11-mini-interp": "3f05078ab019aee8",
+    "12-regex": "bf6ee0a4c038f02f",
+    "13-json-canon": "ae47dfdc483f24c4",
+    "14-fs-tree": "eab53d9ffc0b74e9",
+    "15-rational-calc": "76c6643f642546a2",
+    "16-calendar": "87bb2462fe3ad387"
+  },
+  "time_limits_cpu_seconds": {
+    "01-word-freq": 5.0,
+    "02-brackets": 5.0,
+    "03-expr-eval": 5.0,
+    "04-grid-paths": 5.0,
+    "05-lru-cache": 5.0,
+    "06-intervals": 5.0,
+    "07-bank-ledger": 5.0,
+    "08-csv-stats": 5.0,
+    "09-topo-order": 5.0,
+    "10-big-multiply": 5.0,
+    "11-mini-interp": 5.0,
+    "12-regex": 5.0,
+    "13-json-canon": 5.0,
+    "14-fs-tree": 5.0,
+    "15-rational-calc": 5.0,
+    "16-calendar": 5.0
+  },
+  "host": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 15,
+    "python": "3.12.16"
+  },
+  "executor": {
+    "kind": "docker",
+    "image": "langbench-toolchains:2026.12",
+    "image_id": "sha256:e06bf52e7bbe6567d262ba9b448a768c7a0c6a9cc877a0962d4bf5b1a975feae",
+    "repo_digests": [
+      "langbench-toolchains@sha256:e06bf52e7bbe6567d262ba9b448a768c7a0c6a9cc877a0962d4bf5b1a975feae"
+    ],
+    "memory": "8g",
+    "network": "none"
+  },
+  "languages": {
+    "python": {
+      "version": "Python 3.12.16",
+      "build": "python3 -I -S -m py_compile main.py && python3 -I -S main.py"
+    },
+    "go": {
+      "version": "go version go1.27.5 linux/arm64",
+      "build": "go build -trimpath -o prog main.go && ./prog"
+    },
+    "rust": {
+      "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "build": "rustc --edition 2024 -O -C overflow-checks=on -o prog main.rs && ./prog"
+    },
+    "c": {
+      "version": "C compiler: cc (Debian 14.2.0-19) 14.2.0",
+      "build": "cc -std=c17 -O2 -Wall -o prog main.c -lm && ./prog"
+    },
+    "cpp": {
+      "version": "C++ compiler: c++ (Debian 14.2.0-19) 14.2.0",
+      "build": "c++ -std=c++20 -O2 -Wall -o prog main.cpp && ./prog"
+    },
+    "zig": {
+      "version": "Zig 0.17.1",
+      "build": "zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog"
+    }
+  },
+  "system_prompts": {
+    "python": "You are an expert Python programmer taking part in a programming benchmark.\nWrite a complete, self-contained Python program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: Python 3.12.16. The program is a single file `main.py`, built and run with: `python3 -I -S -m py_compile main.py && python3 -I -S main.py`.\n- Reply with exactly one fenced code block (```python) that contains the whole file.",
+    "go": "You are an expert Go programmer taking part in a programming benchmark.\nWrite a complete, self-contained Go program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: go version go1.27.5 linux/arm64. The program is a single file `main.go`, built and run with: `go build -trimpath -o prog main.go && ./prog`.\n- Use `package main`.\n- Reply with exactly one fenced code block (```go) that contains the whole file.",
+    "rust": "You are an expert Rust programmer taking part in a programming benchmark.\nWrite a complete, self-contained Rust program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: rustc 1.100.0 (0ef1bc386 2026-11-09). The program is a single file `main.rs`, built and run with: `rustc --edition 2024 -O -C overflow-checks=on -o prog main.rs && ./prog`.\n- No Cargo, no external crates.\n- Reply with exactly one fenced code block (```rust) that contains the whole file.",
+    "c": "You are an expert C programmer taking part in a programming benchmark.\nWrite a complete, self-contained C program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: C compiler: cc (Debian 14.2.0-19) 14.2.0. The program is a single file `main.c`, built and run with: `cc -std=c17 -O2 -Wall -o prog main.c -lm && ./prog`.\n- Reply with exactly one fenced code block (```c) that contains the whole file.",
+    "cpp": "You are an expert C++ programmer taking part in a programming benchmark.\nWrite a complete, self-contained C++ program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: C++ compiler: c++ (Debian 14.2.0-19) 14.2.0. The program is a single file `main.cpp`, built and run with: `c++ -std=c++20 -O2 -Wall -o prog main.cpp && ./prog`.\n- Reply with exactly one fenced code block (```cpp) that contains the whole file.",
+    "zig": "You are an expert Zig programmer taking part in a programming benchmark.\nWrite a complete, self-contained Zig program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: Zig 0.17.1. The program is a single file `main.zig`, built and run with: `zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog`.\n- Reply with exactly one fenced code block (```zig) that contains the whole file."
+  }
+}

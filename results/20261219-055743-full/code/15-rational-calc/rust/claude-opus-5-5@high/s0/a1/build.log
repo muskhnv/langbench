@@ -1,0 +1,84 @@
+error[E0107]: type alias takes 1 generic argument but 2 generic arguments were supplied
+   --> main.rs:318:51
+    |
+318 | fn eval(e: &Expr, vars: &HashMap<String, Rat>) -> Result<Rat, String> {
+    |                                                   ^^^^^^    -------- help: remove the unnecessary generic argument
+    |                                                   |
+    |                                                   expected 1 generic argument
+
+error[E0308]: `match` arms have incompatible types
+   --> main.rs:321:25
+    |
+319 | /     match e {
+320 | |         Expr::Num(r) => Ok(r.clone()),
+    | |                         ------------- this is found to be of type `std::result::Result<Rat, std::io::Error>`
+321 | |         Expr::Var(n) => vars.get(n).cloned().ok_or_else(|| format!("undefined variable {}", n)),
+    | |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Result<Rat, Error>`, found `Result<Rat, String>`
+322 | |         Expr::Neg(x) => Ok(negr(&eval(x, vars)?)),
+...   |
+365 | |     }
+    | |_____- `match` arms have incompatible types
+    |
+    = note: expected enum `Result<_, std::io::Error>`
+               found enum `Result<_, String>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:330:71
+    |
+330 |                     if y.n.is_empty() { return Err("division by zero".into()); }
+    |                                                                       ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:334:93
+    |
+334 |                     if !(y.d.len() == 1 && y.d[0] == 1) { return Err("non-integer exponent".into()); }
+    |                                                                                             ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:335:109
+    |
+335 |                     if y.n.len() > 1 || (y.n.len() == 1 && y.n[0] > 1000) { return Err("exponent too large".into()); }
+    |                                                                                                             ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error[E0277]: the trait bound `std::io::Error: From<&str>` is not satisfied
+   --> main.rs:337:80
+    |
+337 |                     if y.neg && x.n.is_empty() { return Err("division by zero".into()); }
+    |                                                                                ^^^^ the trait `From<&str>` is not implemented for `std::io::Error`
+    |
+    = help: `std::io::Error` implements trait `From<T>`:
+              From<ErrorKind>
+              From<IntoInnerError<W>>
+              From<NulError>
+              From<TryReserveError>
+              From<std::fs::TryLockError>
+    = note: required for `&str` to implement `Into<std::io::Error>`
+
+error: aborting due to 6 previous errors
+
+Some errors have detailed explanations: E0107, E0277, E0308.
+For more information about an error, try `rustc --explain E0107`.

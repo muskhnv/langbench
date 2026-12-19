@@ -1,0 +1,820 @@
+{
+  "overall": [
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "go",
+      "n": 48,
+      "pass@1": 1.0,
+      "pass@1_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0,
+      "first_attempt": {
+        "pass": 48
+      },
+      "avg_output_tokens": 9991.145833333334,
+      "excluded": 0
+    },
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "python",
+      "n": 48,
+      "pass@1": 1.0,
+      "pass@1_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0,
+      "first_attempt": {
+        "pass": 48
+      },
+      "avg_output_tokens": 7996.333333333333,
+      "excluded": 0
+    },
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "cpp",
+      "n": 48,
+      "pass@1": 0.9791666666666666,
+      "pass@1_ci95": [
+        0.8910053086246883,
+        0.9963129840206002
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0208333333333333,
+      "first_attempt": {
+        "pass": 47,
+        "wrong_answer": 1
+      },
+      "avg_output_tokens": 12365.5,
+      "excluded": 0
+    },
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "rust",
+      "n": 48,
+      "pass@1": 0.8958333333333334,
+      "pass@1_ci95": [
+        0.7783231187385907,
+        0.9546789490988218
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.1041666666666667,
+      "first_attempt": {
+        "pass": 43,
+        "compile_error": 2,
+        "wrong_answer": 2,
+        "truncated": 1
+      },
+      "avg_output_tokens": 13456.9375,
+      "excluded": 0
+    },
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "c",
+      "n": 48,
+      "pass@1": 0.8958333333333334,
+      "pass@1_ci95": [
+        0.7783231187385907,
+        0.9546789490988218
+      ],
+      "solved@3": 0.9791666666666666,
+      "solved@3_ci95": [
+        0.8910053086246883,
+        0.9963129840206002
+      ],
+      "avg_attempts_when_solved": 1.1063829787234043,
+      "first_attempt": {
+        "pass": 43,
+        "truncated": 5
+      },
+      "avg_output_tokens": 18462.416666666668,
+      "excluded": 0
+    },
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "zig",
+      "n": 48,
+      "pass@1": 0.16666666666666666,
+      "pass@1_ci95": [
+        0.08695410039453222,
+        0.29578100037396254
+      ],
+      "solved@3": 0.9375,
+      "solved@3_ci95": [
+        0.8316430233725778,
+        0.9785171568687727
+      ],
+      "avg_attempts_when_solved": 2.088888888888889,
+      "first_attempt": {
+        "compile_error": 33,
+        "pass": 8,
+        "truncated": 6,
+        "runtime_error": 1
+      },
+      "avg_output_tokens": 27612.770833333332,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "python",
+      "n": 48,
+      "pass@1": 1.0,
+      "pass@1_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0,
+      "first_attempt": {
+        "pass": 48
+      },
+      "avg_output_tokens": 4249.979166666667,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "go",
+      "n": 48,
+      "pass@1": 1.0,
+      "pass@1_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0,
+      "first_attempt": {
+        "pass": 48
+      },
+      "avg_output_tokens": 4355.291666666667,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "cpp",
+      "n": 48,
+      "pass@1": 0.9791666666666666,
+      "pass@1_ci95": [
+        0.8910053086246883,
+        0.9963129840206002
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0208333333333333,
+      "first_attempt": {
+        "pass": 47,
+        "runtime_error": 1
+      },
+      "avg_output_tokens": 5270.020833333333,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "c",
+      "n": 48,
+      "pass@1": 0.9791666666666666,
+      "pass@1_ci95": [
+        0.8910053086246883,
+        0.9963129840206002
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0208333333333333,
+      "first_attempt": {
+        "pass": 47,
+        "runtime_error": 1
+      },
+      "avg_output_tokens": 7527.979166666667,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "rust",
+      "n": 48,
+      "pass@1": 0.9583333333333334,
+      "pass@1_ci95": [
+        0.8602408885222853,
+        0.9884983479210344
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.0625,
+      "first_attempt": {
+        "pass": 46,
+        "compile_error": 2
+      },
+      "avg_output_tokens": 6415.833333333333,
+      "excluded": 0
+    },
+    {
+      "model": "claude-opus-5-5@high",
+      "lang": "zig",
+      "n": 48,
+      "pass@1": 0.8958333333333334,
+      "pass@1_ci95": [
+        0.7783231187385907,
+        0.9546789490988218
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.1041666666666667,
+      "first_attempt": {
+        "pass": 43,
+        "compile_error": 4,
+        "truncated": 1
+      },
+      "avg_output_tokens": 12677.5,
+      "excluded": 0
+    }
+  ],
+  "errors": {
+    "c": {
+      "compile": {
+        "other": 1
+      },
+      "runtime": {
+        "segfault": 1
+      }
+    },
+    "cpp": {
+      "compile": {},
+      "runtime": {
+        "segfault": 1
+      }
+    },
+    "rust": {
+      "compile": {
+        "type": 2,
+        "syntax": 2
+      },
+      "runtime": {
+        "panic": 1
+      }
+    },
+    "zig": {
+      "compile": {
+        "syntax": 8,
+        "no_member": 35,
+        "type": 1,
+        "other": 2,
+        "mutability": 1
+      },
+      "runtime": {
+        "panic": 3
+      }
+    }
+  },
+  "tasks": {
+    "01-word-freq": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "02-brackets": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "03-expr-eval": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "04-grid-paths": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "05-lru-cache": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 2,
+        "solved": 5,
+        "n": 6
+      }
+    },
+    "06-intervals": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 5,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "07-bank-ledger": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 5,
+        "n": 6
+      }
+    },
+    "08-csv-stats": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "09-topo-order": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "10-big-multiply": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "11-mini-interp": {
+      "c": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 5,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "12-regex": {
+      "c": {
+        "first_try": 5,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 4,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 1,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "13-json-canon": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "14-fs-tree": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 5,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 6,
+        "n": 6
+      }
+    },
+    "15-rational-calc": {
+      "c": {
+        "first_try": 3,
+        "solved": 5,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 5,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 2,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 1,
+        "solved": 5,
+        "n": 6
+      }
+    },
+    "16-calendar": {
+      "c": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "cpp": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "go": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "python": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "rust": {
+        "first_try": 6,
+        "solved": 6,
+        "n": 6
+      },
+      "zig": {
+        "first_try": 3,
+        "solved": 6,
+        "n": 6
+      }
+    }
+  }
+}

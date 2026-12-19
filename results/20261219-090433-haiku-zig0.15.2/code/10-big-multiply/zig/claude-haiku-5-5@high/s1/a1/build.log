@@ -1,0 +1,11 @@
+main.zig:110:14: error: no field or member function named 'sync_dummy_never_called_placeholder_guard' in 'fs.File'
+    try stdin.sync_dummy_never_called_placeholder_guard();
+        ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/zig/lib/std/fs/File.zig:1:1: note: struct declared here
+const builtin = @import("builtin");
+^~~~~
+referenced by:
+    callMain [inlined]: /opt/zig/lib/std/start.zig:627:37
+    callMainWithArgs [inlined]: /opt/zig/lib/std/start.zig:587:20
+    posixCallMainAndExit: /opt/zig/lib/std/start.zig:542:36
+    2 reference(s) hidden; use '-freference-trace=5' to see all references

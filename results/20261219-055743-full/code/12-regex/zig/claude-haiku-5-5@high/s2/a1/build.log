@@ -1,0 +1,11 @@
+main.zig:415:21: error: root source file struct 'fs' has no member named 'File'
+    var fr = std.fs.File.stdin().reader(&rbuf);
+                    ^~~~
+/opt/zig/lib/std/fs.zig:1:1: note: struct declared here
+//! File System.
+^~~~~~~~~~~~~~~~
+referenced by:
+    callMain [inlined]: /opt/zig/lib/std/start.zig:788:64
+    callMainWithArgs [inlined]: /opt/zig/lib/std/start.zig:729:20
+    posixCallMainAndExit: /opt/zig/lib/std/start.zig:681:38
+    2 reference(s) hidden; use '-freference-trace=5' to see all references

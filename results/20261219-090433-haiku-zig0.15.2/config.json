@@ -1,0 +1,97 @@
+{
+  "created": "20261219-090433-haiku-zig0.15.2",
+  "harness_version": "0.1.0",
+  "models": [
+    "claude-haiku-5-5@high"
+  ],
+  "model_specs": [
+    {
+      "spec": "claude-haiku-5-5",
+      "effort": "high"
+    }
+  ],
+  "thinking": "model default (adaptive on current Claude models)",
+  "max_tokens_per_reply": 64000,
+  "samples": 3,
+  "max_attempts": 3,
+  "jobs": 6,
+  "tasks": [
+    "01-word-freq",
+    "02-brackets",
+    "03-expr-eval",
+    "04-grid-paths",
+    "05-lru-cache",
+    "06-intervals",
+    "07-bank-ledger",
+    "08-csv-stats",
+    "09-topo-order",
+    "10-big-multiply",
+    "11-mini-interp",
+    "12-regex",
+    "13-json-canon",
+    "14-fs-tree",
+    "15-rational-calc",
+    "16-calendar"
+  ],
+  "task_fingerprints": {
+    "01-word-freq": "37a8698a7dbdabc4",
+    "02-brackets": "b581624a98222789",
+    "03-expr-eval": "66cc261c4facea03",
+    "04-grid-paths": "eea9ffb05fb3d28d",
+    "05-lru-cache": "51acc8416aeb1c70",
+    "06-intervals": "2fc5a07b9145c72f",
+    "07-bank-ledger": "81757509969c24f8",
+    "08-csv-stats": "fbbe95416fff47da",
+    "09-topo-order": "47f94f15b1b64c63",
+    "10-big-multiply": "fe0e1411c16f3d95",
+    "11-mini-interp": "3f05078ab019aee8",
+    "12-regex": "bf6ee0a4c038f02f",
+    "13-json-canon": "ae47dfdc483f24c4",
+    "14-fs-tree": "eab53d9ffc0b74e9",
+    "15-rational-calc": "76c6643f642546a2",
+    "16-calendar": "87bb2462fe3ad387"
+  },
+  "time_limits_cpu_seconds": {
+    "01-word-freq": 5.0,
+    "02-brackets": 5.0,
+    "03-expr-eval": 5.0,
+    "04-grid-paths": 5.0,
+    "05-lru-cache": 5.0,
+    "06-intervals": 5.0,
+    "07-bank-ledger": 5.0,
+    "08-csv-stats": 5.0,
+    "09-topo-order": 5.0,
+    "10-big-multiply": 5.0,
+    "11-mini-interp": 5.0,
+    "12-regex": 5.0,
+    "13-json-canon": 5.0,
+    "14-fs-tree": 5.0,
+    "15-rational-calc": 5.0,
+    "16-calendar": 5.0
+  },
+  "host": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 15,
+    "python": "3.12.16"
+  },
+  "executor": {
+    "kind": "docker",
+    "image": "langbench-toolchains:2026.12-zig0.15.2",
+    "image_id": "sha256:57b7f2656d9ec109f6117a746db2007f6b769b54c3c29ac0c08a495abf40fb7c",
+    "repo_digests": [
+      "langbench-toolchains@sha256:57b7f2656d9ec109f6117a746db2007f6b769b54c3c29ac0c08a495abf40fb7c"
+    ],
+    "memory": "8g",
+    "network": "none"
+  },
+  "languages": {
+    "zig": {
+      "version": "Zig 0.15.2",
+      "build": "zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog"
+    }
+  },
+  "system_prompts": {
+    "zig": "You are an expert Zig programmer taking part in a programming benchmark.\nWrite a complete, self-contained Zig program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: Zig 0.15.2. The program is a single file `main.zig`, built and run with: `zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog`.\n- Reply with exactly one fenced code block (```zig) that contains the whole file."
+  }
+}

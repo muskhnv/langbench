@@ -1,0 +1,3 @@
+main.zig:13:40: error: binary operator '*' has whitespace on one side, but not the other
+    return .{ .len = 0, .d = [_]u32{0} ** L };
+                                       ^

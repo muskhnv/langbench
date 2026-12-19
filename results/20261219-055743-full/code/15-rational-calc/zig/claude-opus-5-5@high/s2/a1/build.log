@@ -1,0 +1,4 @@
+main.zig:277:13: error: name shadows primitive 'u0'
+        var u0: u64 = 0;
+            ^~
+main.zig:277:13: note: consider using @"u0" to disambiguate

@@ -1,0 +1,6 @@
+Zig 0.15.2, code written for Zig 0.17.1
+claude-haiku-5-5@high: first attempts passing 8/48 -> 32/48   {'wrong_answer': 6, 'pass': 32, 'runtime_error': 2, 'compile_error': 2, 'no_code': 6}
+claude-opus-5-5@high: first attempts passing 43/48 -> 46/48   {'pass': 46, 'compile_error': 1, 'no_code': 1}
+    1  type 'u6' cannot represent integer value '64'
+    1  name shadows primitive 'u0'
+    1  local variable is never mutated

@@ -1,0 +1,12 @@
+main.zig:228:11: error: function parameter shadows declaration of 'kind'
+fn mkExpr(kind: EK, line: u32) *Expr {
+          ^~~~
+main.zig:265:1: note: declared here
+fn kind() Tk {
+^~
+main.zig:234:11: error: function parameter shadows declaration of 'kind'
+fn mkStmt(kind: SK, line: u32) *Stmt {
+          ^~~~
+main.zig:265:1: note: declared here
+fn kind() Tk {
+^~

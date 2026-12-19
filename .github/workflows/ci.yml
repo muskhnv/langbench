@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: langbench build-tests
+      - run: langbench doctor
+      - run: python -m unittest discover harness_tests
+      # Every known-good solution must pass. Zig is not preinstalled on the runner; check it with --docker.
+      - run: langbench run --model mock --lang python,go,rust,c,cpp --samples 1 --label ci
+      - name: All solutions passed
+        run: |
+          python - <<'PY'
+          import glob, json
+          rows = json.load(open(glob.glob("results/*-ci/summary.json")[0]))["overall"]
+          print([(r["lang"], r["n"], r["pass@1"]) for r in rows])
+          assert len(rows) == 5 and all(r["pass@1"] == 1 for r in rows)
+          PY
+
+  mutants:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: langbench build-tests
+      - run: python tools/mutants.py

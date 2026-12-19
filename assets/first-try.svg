@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">
+<rect width="1200" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-size="42" fill="#191919" font-weight="700" text-anchor="start">Haiku 5.5 got 17% of Zig programs right on the first try.</text>
+<text x="60" y="130" font-size="42" fill="#191919" font-weight="700" text-anchor="start">On last year's Zig, 69%.</text>
+<text x="60" y="180" font-size="28" fill="#666666" font-weight="400" text-anchor="start">Share of programs that passed every test on the first attempt</text>
+<rect x="60" y="208" width="24" height="24" rx="4" fill="#257de0"/>
+<text x="94" y="230" font-size="28" fill="#191919" font-weight="400" text-anchor="start">Haiku 5.5</text>
+<rect x="270" y="208" width="24" height="24" rx="4" fill="#f47230"/>
+<text x="304" y="230" font-size="28" fill="#191919" font-weight="400" text-anchor="start">Opus 5.5</text>
+<text x="198" y="303.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Python</text>
+<path fill="#257de0" d="M220 260h814.0a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-814.0z"/>
+<text x="1052.0" y="285" font-size="28" fill="#191919" font-weight="400" text-anchor="start">100%</text>
+<path fill="#f47230" d="M220 294h814.0a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-814.0z"/>
+<text x="1052.0" y="319" font-size="28" fill="#191919" font-weight="400" text-anchor="start">100%</text>
+<text x="198" y="385.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Go</text>
+<path fill="#257de0" d="M220 342h814.0a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-814.0z"/>
+<text x="1052.0" y="367" font-size="28" fill="#191919" font-weight="400" text-anchor="start">100%</text>
+<path fill="#f47230" d="M220 376h814.0a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-814.0z"/>
+<text x="1052.0" y="401" font-size="28" fill="#191919" font-weight="400" text-anchor="start">100%</text>
+<text x="198" y="467.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">C++</text>
+<path fill="#257de0" d="M220 424h796.9a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-796.9z"/>
+<text x="1034.9" y="449" font-size="28" fill="#191919" font-weight="400" text-anchor="start">98%</text>
+<path fill="#f47230" d="M220 458h796.9a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-796.9z"/>
+<text x="1034.9" y="483" font-size="28" fill="#191919" font-weight="400" text-anchor="start">98%</text>
+<text x="198" y="549.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Rust</text>
+<path fill="#257de0" d="M220 506h728.6a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-728.6z"/>
+<text x="966.6" y="531" font-size="28" fill="#191919" font-weight="400" text-anchor="start">90%</text>
+<path fill="#f47230" d="M220 540h779.8a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-779.8z"/>
+<text x="1017.8" y="565" font-size="28" fill="#191919" font-weight="400" text-anchor="start">96%</text>
+<text x="198" y="631.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">C</text>
+<path fill="#257de0" d="M220 588h728.6a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-728.6z"/>
+<text x="966.6" y="613" font-size="28" fill="#191919" font-weight="400" text-anchor="start">90%</text>
+<path fill="#f47230" d="M220 622h796.9a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-796.9z"/>
+<text x="1034.9" y="647" font-size="28" fill="#191919" font-weight="400" text-anchor="start">98%</text>
+<text x="198" y="713.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Zig 0.17</text>
+<path fill="#257de0" d="M220 670h130.7a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-130.7z"/>
+<text x="368.7" y="695" font-size="28" fill="#191919" font-weight="400" text-anchor="start">17%</text>
+<path fill="#f47230" d="M220 704h728.6a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-728.6z"/>
+<text x="966.6" y="729" font-size="28" fill="#191919" font-weight="400" text-anchor="start">90%</text>
+<text x="198" y="795.5" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Zig 0.15</text>
+<path fill="#257de0" d="M220 752h557.8a6 6 0 0 1 6 6v19a6 6 0 0 1 -6 6h-557.8z"/>
+<text x="795.8" y="777" font-size="28" fill="#191919" font-weight="400" text-anchor="start">69%</text>
+<text x="232" y="811" font-size="24" fill="#666666" font-weight="400" text-anchor="start">Opus not run</text>
+<path d="M220 254V824" stroke="#d9d9d9" stroke-width="2"/>
+<text x="60" y="868" font-size="24" fill="#666666" font-weight="400" text-anchor="start">48 programs per bar, so gaps of a few points are noise. Replies over 64k tokens count as failures.</text>
+</svg>

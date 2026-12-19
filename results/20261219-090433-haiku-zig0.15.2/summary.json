@@ -1,0 +1,155 @@
+{
+  "overall": [
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "zig",
+      "n": 48,
+      "pass@1": 0.6875,
+      "pass@1_ci95": [
+        0.5466666274950367,
+        0.800544878322685
+      ],
+      "solved@3": 0.9791666666666666,
+      "solved@3_ci95": [
+        0.8910053086246883,
+        0.9963129840206002
+      ],
+      "avg_attempts_when_solved": 1.3191489361702127,
+      "first_attempt": {
+        "pass": 33,
+        "compile_error": 2,
+        "wrong_answer": 4,
+        "timeout": 3,
+        "truncated": 6
+      },
+      "avg_output_tokens": 20843.645833333332,
+      "excluded": 0
+    }
+  ],
+  "errors": {
+    "zig": {
+      "compile": {
+        "no_member": 2,
+        "other": 1,
+        "type": 1
+      },
+      "runtime": {
+        "timeout": 3
+      }
+    }
+  },
+  "tasks": {
+    "01-word-freq": {
+      "zig": {
+        "first_try": 2,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "02-brackets": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "03-expr-eval": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "04-grid-paths": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "05-lru-cache": {
+      "zig": {
+        "first_try": 0,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "06-intervals": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "07-bank-ledger": {
+      "zig": {
+        "first_try": 2,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "08-csv-stats": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "09-topo-order": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "10-big-multiply": {
+      "zig": {
+        "first_try": 2,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "11-mini-interp": {
+      "zig": {
+        "first_try": 0,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "12-regex": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "13-json-canon": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "14-fs-tree": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "15-rational-calc": {
+      "zig": {
+        "first_try": 0,
+        "solved": 2,
+        "n": 3
+      }
+    },
+    "16-calendar": {
+      "zig": {
+        "first_try": 0,
+        "solved": 3,
+        "n": 3
+      }
+    }
+  }
+}

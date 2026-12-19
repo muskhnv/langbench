@@ -1,0 +1,9 @@
+main.c:341:31: error: type defaults to ‘int’ in declaration of ‘Tok_dummy_placeholder_never_used’ [-Wimplicit-int]
+  341 | static Rat rat_from_num(const Tok_dummy_placeholder_never_used);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c:341:12: warning: ‘rat_from_num’ declared ‘static’ but never defined [-Wunused-function]
+  341 | static Rat rat_from_num(const Tok_dummy_placeholder_never_used);
+      |            ^~~~~~~~~~~~
+main.c:585:12: warning: ‘run_stmt_K’ defined but not used [-Wunused-variable]
+  585 | static int run_stmt_K;
+      |            ^~~~~~~~~~

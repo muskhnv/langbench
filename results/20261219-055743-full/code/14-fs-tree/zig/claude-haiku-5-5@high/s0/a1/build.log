@@ -1,0 +1,3 @@
+main.zig:31:34: error: binary operator '*' has whitespace on one side, but not the other
+var buckets: [NB]u32 = [_]u32{0} ** NB;
+                                 ^

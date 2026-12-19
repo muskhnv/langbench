@@ -1,0 +1,7 @@
+main.zig:228:28: error: expected unsigned integer type, found 'i128'
+        out[i] = @truncate(t);
+                           ^
+referenced by:
+    gcdMag: main.zig:281:28
+    makeVal: main.zig:298:25
+    9 reference(s) hidden; use '-freference-trace=11' to see all references

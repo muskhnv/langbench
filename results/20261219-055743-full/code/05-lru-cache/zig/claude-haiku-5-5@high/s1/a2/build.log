@@ -1,0 +1,7 @@
+main.zig:121:51: error: type 'u6' cannot represent integer value '64'
+    return @intCast((u *% 0x9E3779B97F4A7C15) >> (64 - HB));
+                                                  ^~
+referenced by:
+    hinsert: main.zig:150:19
+    main: main.zig:223:24
+    5 reference(s) hidden; use '-freference-trace=7' to see all references

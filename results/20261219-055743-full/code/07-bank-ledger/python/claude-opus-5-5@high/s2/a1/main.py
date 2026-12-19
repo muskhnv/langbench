@@ -1,0 +1,93 @@
+import sys, re
+
+def main():
+    data = sys.stdin.buffer.read().decode('latin-1')
+    lines = data.split('\n')
+    amt_re = re.compile(r'([0-9]{1,15})(?:\.([0-9]{1,2}))?\Z')
+    splitter = re.compile(r'[ \t]+')
+    acc = {}
+    out = []
+    counts = {'OPEN': 2, 'DEPOSIT': 3, 'WITHDRAW': 3, 'TRANSFER': 4}
+
+    def parse_amt(s):
+        m = amt_re.match(s)
+        if not m:
+            return None
+        ip = int(m.group(1))
+        fp = m.group(2)
+        if fp is None:
+            c = 0
+        elif len(fp) == 1:
+            c = int(fp) * 10
+        else:
+            c = int(fp)
+        v = ip * 100 + c
+        if v <= 0:
+            return None
+        return v
+
+    for line in lines:
+        if line.endswith('\r'):
+            line = line[:-1]
+        if line.strip() == '':
+            continue
+        s = line.strip(' \t')
+        toks = splitter.split(s) if s else []
+        if not toks:
+            # whitespace like \r\v only, but strip() didn't consider it blank? fallback
+            out.append("ERR bad command")
+            continue
+        cmd = toks[0]
+        if cmd not in counts or len(toks) != counts[cmd]:
+            out.append("ERR bad command")
+            continue
+        if cmd == 'OPEN':
+            n = toks[1]
+            if n in acc:
+                out.append("ERR account exists")
+            else:
+                acc[n] = 0
+                out.append("OK")
+            continue
+        a = parse_amt(toks[-1])
+        if a is None:
+            out.append("ERR invalid amount")
+            continue
+        if cmd == 'DEPOSIT':
+            n = toks[1]
+            if n not in acc:
+                out.append("ERR no such account")
+                continue
+            acc[n] += a
+            out.append("OK")
+        elif cmd == 'WITHDRAW':
+            n = toks[1]
+            if n not in acc:
+                out.append("ERR no such account")
+                continue
+            if a > acc[n]:
+                out.append("ERR insufficient funds")
+                continue
+            acc[n] -= a
+            out.append("OK")
+        else:
+            f = toks[1]; t = toks[2]
+            if f not in acc or t not in acc:
+                out.append("ERR no such account")
+                continue
+            if f == t:
+                out.append("ERR same account")
+                continue
+            if a > acc[f]:
+                out.append("ERR insufficient funds")
+                continue
+            acc[f] -= a
+            acc[t] += a
+            out.append("OK")
+    out.append("BALANCES")
+    for n in sorted(acc, key=lambda x: x.encode('latin-1')):
+        v = acc[n]
+        out.append("%s %d.%02d" % (n, v // 100, v % 100))
+    sys.stdout.buffer.write(("\n".join(out) + "\n").encode('latin-1'))
+
+main()
