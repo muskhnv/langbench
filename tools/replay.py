@@ -4,6 +4,8 @@
 
 Uses each sample's first attempt. Replies that were cut off at the token limit have no code and count
 as failures, as in the original run.
+
+If a task's tests changed after the run, the ones it used are taken from results/archived-tests/<task>/<fingerprint>/.
 """
 
 from __future__ import annotations
@@ -27,17 +29,22 @@ def main() -> int:
     p.add_argument("run_dir", type=Path)
     p.add_argument("--lang", required=True)
     p.add_argument("--docker", required=True, metavar="IMAGE")
+    p.add_argument("--tasks", default="all", help="task ids or tags, comma-separated")
+    p.add_argument("--current-tests", action="store_true", help="judge on today's tests even if they changed")
     p.add_argument("--jobs", type=int, default=6)
     a = p.parse_args()
 
     lang = languages.get(a.lang)[0]
     config, samples, attempts = report.load_run(a.run_dir)
-    by_id = {t.id: t for t in tasks.load_all()}
+    by_id = {t.id: t for t in tasks.load_all(a.tasks)}
     for t, fp in config["task_fingerprints"].items():
-        if by_id[t].fingerprint() != fp:
-            raise SystemExit(f"task {t} changed since the run; replay would not be comparable")
+        if t in by_id and by_id[t].fingerprint() != fp and not a.current_tests:
+            archive = ROOT / "results" / "archived-tests" / t / fp
+            if not archive.exists():
+                raise SystemExit(f"task {t} changed since the run; replay would not be comparable")
+            by_id[t]._tests = tasks.read_tests(archive)
     original = {r["exec_id"]: r["status"] for r in attempts if r["attempt"] == 1}
-    todo = [s for s in samples if s["lang"] == lang.name]
+    todo = [s for s in samples if s["lang"] == lang.name and s["task"] in by_id]
 
     scratch = ROOT / "results"
     scratch.mkdir(exist_ok=True)

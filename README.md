@@ -118,6 +118,8 @@ We ran only Haiku on 0.15.2. Opus's recorded first attempts go from 43 to 46 of 
 
 Everything is in the repository: every reply, program, build log and token count of [the main run](results/20261219-055743-full/) and [the Zig 0.15.2 run](results/20261219-090433-haiku-zig0.15.2/). The chart is drawn from it by `tools/chart.py`.
 
+One caveat: when these runs were made, the test generator of 13-json-canon depended on Python's per-process string hashing, so its tests could not be regenerated exactly. All samples were judged on the same files, which are kept in `results/archived-tests/`. The generator is fixed now, and the recorded first attempts give the same results on the new tests.
+
 ## Who wrote this
 
 langbench was built with Claude Code: the harness, the task statements, the references, the test generators and the known-good solutions were written by Claude, directed by a human. The "blind" solutions below came from separate Claude sessions that saw only the statement. They catch ambiguous wording and slips in the reference, but a misconception shared by Claude models could pass both. If you find a wrong expected output or an unclear statement, please open an issue.

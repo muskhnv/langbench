@@ -41,7 +41,7 @@ time_limit: 5
 
 ## The tests (`gen.py`)
 
-- Deterministic: `random.Random(<seed>)`.
+- Deterministic: `random.Random(<seed>)`, and never iterate over a `set` of strings: its order changes between Python processes.
 - **Small handwritten edge cases first.** Tests run in order and the first failure is shown to the model as feedback, so a small failing case is far more useful than a 5 MB one.
 - Then random and stress tests. Total size of all `.in` files under 10 MB.
 - Every rule in the statement should be exercised by at least one test.

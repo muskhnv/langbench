@@ -172,9 +172,9 @@ def rand_doc(r: random.Random, depth: int, width: int) -> str:
             return "[" + ws(r) + "]"
         return "[" + ",".join(ws(r) + it + ws(r) for it in items) + "]"
     if depth > 0 and x < 0.6:
-        keys = set()
+        keys = {}  # a dict, not a set: set order changes between Python processes
         for _ in range(r.randint(0, width)):
-            keys.add(rand_key(r) if r.random() < 0.7 else rand_text(r, 0, 6))
+            keys[rand_key(r) if r.random() < 0.7 else rand_text(r, 0, 6)] = None
         keys = list(keys)
         r.shuffle(keys)
         if not keys:

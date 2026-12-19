@@ -8,8 +8,9 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
 import signal
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -59,6 +60,25 @@ class TestOrder(unittest.TestCase):
         t = tasks.Task("x", "x", [], "", d)
         self.assertEqual([tc.name for tc in t.tests()], ["00", "09", "10", "99", "100", "101"])
         shutil.rmtree(d)
+
+
+class Generators(unittest.TestCase):
+    def test_same_tests_in_every_process(self):
+        """String hashing is seeded per process, so a generator that iterates over a set gives different tests."""
+        code = (
+            "import hashlib\nfrom langbench import tasks\n"
+            "for t in tasks.load_all():\n"
+            "    cases = tasks._import(t.dir / 'gen.py', 'gen').cases()\n"
+            "    print(t.id, hashlib.sha256(repr(cases).encode()).hexdigest())\n"
+        )
+        ps = [
+            subprocess.Popen([sys.executable, "-c", code], cwd=tasks.ROOT, stdout=subprocess.PIPE, text=True,
+                             env={**os.environ, "PYTHONHASHSEED": seed})
+            for seed in ("1", "2")
+        ]
+        a, b = (p.communicate()[0].splitlines() for p in ps)
+        self.assertEqual(len(a), len(tasks.load_all()))
+        self.assertEqual(a, b)
 
 
 class Scrub(unittest.TestCase):

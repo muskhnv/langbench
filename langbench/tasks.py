@@ -28,6 +28,14 @@ class TestCase:
     expected: str
 
 
+def read_tests(tdir: Path) -> list[TestCase]:
+    # numeric order: 100.in runs after 99.in
+    ins = sorted(tdir.glob("*.in"), key=lambda p: (int(p.stem) if p.stem.isdigit() else 10**9, p.stem))
+    return [
+        TestCase(p.stem, p.read_text(encoding="utf-8"), p.with_suffix(".out").read_text(encoding="utf-8")) for p in ins
+    ]
+
+
 @dataclass
 class Task:
     id: str
@@ -40,15 +48,10 @@ class Task:
 
     def tests(self) -> list[TestCase]:
         if self._tests is None:
-            tdir = self.dir / "tests"
-            # numeric order: 100.in runs after 99.in
-            ins = sorted(tdir.glob("*.in"), key=lambda p: (int(p.stem) if p.stem.isdigit() else 10**9, p.stem)) if tdir.exists() else []
-            if not ins:
+            self._tests = read_tests(self.dir / "tests")
+            if not self._tests:
+                self._tests = None
                 raise SystemExit(f"task {self.id}: no tests, run `langbench build-tests` first")
-            self._tests = [
-                TestCase(p.stem, p.read_text(encoding="utf-8"), p.with_suffix(".out").read_text(encoding="utf-8"))
-                for p in ins
-            ]
         return self._tests
 
     def examples(self) -> list[tuple[str, str]]:
