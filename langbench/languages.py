@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 
@@ -17,6 +17,7 @@ class Language:
     version_cmd: tuple[str, ...]
     fences: tuple[str, ...]  # accepted code-fence tags, first is preferred
     notes: str = ""  # extra rules shown to the model
+    reference: str = ""  # reference sheet appended to the system prompt (--notes), empty by default
     env: dict[str, str] = field(default_factory=dict)
 
     @property
@@ -123,3 +124,11 @@ def get(names: str) -> list[Language]:
             raise SystemExit(f"language {n!r} listed twice")
         out.append(LANGUAGES[n])
     return out
+
+
+def with_references(langs: list[Language], references: dict[str, str]) -> list[Language]:
+    """The same languages, with a reference sheet attached to those named in `references`."""
+    unknown = set(references) - {lang.name for lang in langs}
+    if unknown:
+        raise SystemExit(f"--notes for a language that is not in the run: {', '.join(sorted(unknown))}")
+    return [replace(lang, reference=references.get(lang.name, "")) for lang in langs]

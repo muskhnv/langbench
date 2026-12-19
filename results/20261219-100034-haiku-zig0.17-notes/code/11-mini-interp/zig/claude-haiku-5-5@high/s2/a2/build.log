@@ -1,0 +1,6 @@
+main.zig:975:9: error: pointless discard of local variable
+    _ = failed;
+        ^~~~~~
+main.zig:971:13: note: used here
+            failed = true;
+            ^~~~~~

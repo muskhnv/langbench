@@ -195,6 +195,15 @@ class Prompts(unittest.TestCase):
         for lang in languages.LANGUAGES.values():
             self.assertNotIn(home, runner.system_prompt(lang, ex.version(lang)), lang.name)
 
+    def test_reference_sheet_is_appended_verbatim_and_off_by_default(self):
+        plain = runner.system_prompt(RUST, "rustc 1.0")
+        self.assertNotIn("Reference for", plain)
+        sheet = "# Notes\n\n- use `{x}`\n\n- second"
+        [lang] = languages.with_references([RUST], {"rust": sheet})
+        self.assertEqual(runner.system_prompt(lang, "rustc 1.0"), f"{plain}\n\nReference for rustc 1.0:\n\n{sheet}\n")
+        with self.assertRaises(SystemExit):
+            languages.with_references([RUST], {"zig": sheet})
+
     def test_duplicate_languages_rejected(self):
         with self.assertRaises(SystemExit):
             languages.get("python,python")

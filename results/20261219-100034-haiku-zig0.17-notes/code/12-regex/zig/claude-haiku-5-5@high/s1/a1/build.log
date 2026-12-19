@@ -1,0 +1,3 @@
+main.zig:5:30: error: binary operator '*' has whitespace on one side, but not the other
+const ZERO: Bits = [_]u64{0} ** W;
+                             ^

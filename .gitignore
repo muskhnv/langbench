@@ -10,4 +10,5 @@ tasks/*/tests/
 results/*
 !results/20261219-055743-full/
 !results/*-haiku-zig0.15.2/
+!results/*-haiku-zig0.17-notes/
 !results/archived-tests/

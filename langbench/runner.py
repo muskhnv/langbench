@@ -51,7 +51,7 @@ class Job:
 
 
 def system_prompt(lang: Language, version: str) -> str:
-    return SYSTEM.format(
+    prompt = SYSTEM.format(
         display=lang.display,
         version=version,
         src=lang.src,
@@ -59,6 +59,9 @@ def system_prompt(lang: Language, version: str) -> str:
         notes=lang.notes,
         fence=lang.fences[0],
     ).replace("\n\n-", "\n-")
+    if lang.reference:
+        prompt += f"\n\nReference for {version}:\n\n{lang.reference.strip()}\n"
+    return prompt
 
 
 def user_prompt(task: Task) -> str:
@@ -403,6 +406,7 @@ def _run(tasks, langs, models, samples, max_attempts, jobs, out_root, label, res
                      "python": platform.python_version()},
             "executor": ex.describe(),
             "languages": {lang.name: {"version": ex.version(lang), "build": lang.build_cmd_str()} for lang in ready},
+            "language_references": {lang.name: lang.reference for lang in ready if lang.reference},
             "system_prompts": {lang.name: system_prompt(lang, ex.version(lang)) for lang in ready},
         }
         (out / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8")

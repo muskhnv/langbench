@@ -1,0 +1,7 @@
+main.zig:40:35: error: division with 'i64' and 'comptime_int': signed integers must use @divTrunc, @divFloor, @divCeil, or @divExact
+        const mid = (lo + hi + 1) / 2;
+                    ~~~~~~~~~~~~~~^~~
+referenced by:
+    handle: main.zig:201:26
+    main: main.zig:288:19
+    5 reference(s) hidden; use '-freference-trace=7' to see all references

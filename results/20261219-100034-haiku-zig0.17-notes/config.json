@@ -1,0 +1,100 @@
+{
+  "created": "20261219-100034-haiku-zig0.17-notes",
+  "harness_version": "0.1.0",
+  "models": [
+    "claude-haiku-5-5@high"
+  ],
+  "model_specs": [
+    {
+      "spec": "claude-haiku-5-5",
+      "effort": "high"
+    }
+  ],
+  "thinking": "model default (adaptive on current Claude models)",
+  "max_tokens_per_reply": 64000,
+  "samples": 3,
+  "max_attempts": 3,
+  "jobs": 6,
+  "tasks": [
+    "01-word-freq",
+    "02-brackets",
+    "03-expr-eval",
+    "04-grid-paths",
+    "05-lru-cache",
+    "06-intervals",
+    "07-bank-ledger",
+    "08-csv-stats",
+    "09-topo-order",
+    "10-big-multiply",
+    "11-mini-interp",
+    "12-regex",
+    "13-json-canon",
+    "14-fs-tree",
+    "15-rational-calc",
+    "16-calendar"
+  ],
+  "task_fingerprints": {
+    "01-word-freq": "37a8698a7dbdabc4",
+    "02-brackets": "b581624a98222789",
+    "03-expr-eval": "66cc261c4facea03",
+    "04-grid-paths": "eea9ffb05fb3d28d",
+    "05-lru-cache": "51acc8416aeb1c70",
+    "06-intervals": "2fc5a07b9145c72f",
+    "07-bank-ledger": "81757509969c24f8",
+    "08-csv-stats": "fbbe95416fff47da",
+    "09-topo-order": "47f94f15b1b64c63",
+    "10-big-multiply": "fe0e1411c16f3d95",
+    "11-mini-interp": "3f05078ab019aee8",
+    "12-regex": "bf6ee0a4c038f02f",
+    "13-json-canon": "8182265fdd99ed50",
+    "14-fs-tree": "eab53d9ffc0b74e9",
+    "15-rational-calc": "76c6643f642546a2",
+    "16-calendar": "87bb2462fe3ad387"
+  },
+  "time_limits_cpu_seconds": {
+    "01-word-freq": 5.0,
+    "02-brackets": 5.0,
+    "03-expr-eval": 5.0,
+    "04-grid-paths": 5.0,
+    "05-lru-cache": 5.0,
+    "06-intervals": 5.0,
+    "07-bank-ledger": 5.0,
+    "08-csv-stats": 5.0,
+    "09-topo-order": 5.0,
+    "10-big-multiply": 5.0,
+    "11-mini-interp": 5.0,
+    "12-regex": 5.0,
+    "13-json-canon": 5.0,
+    "14-fs-tree": 5.0,
+    "15-rational-calc": 5.0,
+    "16-calendar": 5.0
+  },
+  "host": {
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpus": 15,
+    "python": "3.12.16"
+  },
+  "executor": {
+    "kind": "docker",
+    "image": "langbench-toolchains:2026.12",
+    "image_id": "sha256:e06bf52e7bbe6567d262ba9b448a768c7a0c6a9cc877a0962d4bf5b1a975feae",
+    "repo_digests": [
+      "langbench-toolchains@sha256:e06bf52e7bbe6567d262ba9b448a768c7a0c6a9cc877a0962d4bf5b1a975feae"
+    ],
+    "memory": "8g",
+    "network": "none"
+  },
+  "languages": {
+    "zig": {
+      "version": "Zig 0.17.1",
+      "build": "zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog"
+    }
+  },
+  "language_references": {
+    "zig": "# Zig 0.17.1 reference (where it differs from 0.11–0.15)\n\n```zig\nconst std = @import(\"std\");\n\npub fn main(init: std.process.Init) !void {\n    const io = init.io;\n    const gpa = init.arena.allocator(); // freed at exit, no deinit needed\n\n    var rbuf: [64 * 1024]u8 = undefined;\n    var fr = std.Io.File.stdin().readerStreaming(io, &rbuf);\n    const input = try fr.interface.allocRemaining(gpa, .unlimited);\n\n    var wbuf: [64 * 1024]u8 = undefined;\n    var fw = std.Io.File.stdout().writerStreaming(io, &wbuf);\n    const out = &fw.interface; // pointer! copying the interface crashes\n\n    var lines = std.mem.tokenizeAny(u8, input, \"\\r\\n\");\n    while (lines.next()) |line| try out.print(\"{s}\\n\", .{line});\n    try out.flush(); // also before std.process.exit or returning an error\n}\n```\n\n## I/O\n- `std.io`, `std.fs.File`, `getStdOut`, `GeneralPurposeAllocator`, `process.argsAlloc` are gone. I/O calls take `io`. Args: `try init.minimal.args.toSlice(gpa)`.\n- Use the `…Streaming` variants: plain `.reader`/`.writer` use file offsets and misbehave on redirected, shared files.\n- Pass writers as `w: *std.Io.Writer`. Methods: `print`, `writeAll`, `writeByte`, `splatByteAll(c, n)`.\n- Line by line: `while (try r.takeDelimiter('\\n')) |line|` with `r = &fr.interface`; lines longer than the buffer give `error.StreamTooLong`. `takeDelimiterExclusive` does not consume the delimiter.\n- `init.gpa` in ReleaseSafe is a checking allocator: about 10x slower for alloc/free churn, reports leaks on stderr. Prefer the arena; `std.heap.smp_allocator` if memory must be reused.\n\n## Containers: allocator goes to each call, init with `.empty`\n```zig\nvar list: std.ArrayList(u32) = .empty; // not .init(gpa), not .{}\ntry list.append(gpa, 1);\ntry list.appendSlice(gpa, &.{ 2, 3 });\nconst popped: ?u32 = list.pop(); // optional; also list.last()\nconst owned: []u32 = try list.toOwnedSlice(gpa);\n\nvar map: std.StringHashMapUnmanaged(u32) = .empty; // or std.AutoHashMapUnmanaged(K, V)\nconst e = try map.getOrPut(gpa, \"key\"); // keys are not copied\nif (!e.found_existing) e.value_ptr.* = 0;\ne.value_ptr.* += 1;\n\nvar omap: std.array_hash_map.String(u32) = .empty; // or .Auto(K, V); insertion order\ntry omap.put(gpa, \"k\", 1);\nfor (omap.keys(), omap.values()) |k, v| try out.print(\"{s}={d}\\n\", .{ k, v });\n_ = omap.swapRemove(\"k\"); // or orderedRemove, O(n)\n\nvar heap: std.PriorityQueue(u32, void, order) = .empty; // with context: .initContext(ctx)\ntry heap.push(gpa, 5); // was add\nwhile (heap.pop()) |x| try out.print(\"{d}\\n\", .{x}); // was removeOrNull\n\nvar dq: std.Deque(u32) = .empty;\ntry dq.pushBack(gpa, 1); // pushFront, popBack, front, back, at(i), len\n_ = dq.popFront();\n// fn order(_: void, a: u32, b: u32) std.math.Order { return std.math.order(a, b); }\n```\n- **Trap:** deletion tombstones in `HashMap`s (Auto/String, managed or not) are never reclaimed at steady size. With many interleaved `remove`/`put`, operations become 100x+ slower. Use `array_hash_map` with `swapRemove`, or call `map.rehash(std.hash_map.AutoContext(K){})` (managed: `map.rehash()`) every ~capacity/4 removals.\n- Managed `std.StringHashMap(V).init(gpa)` and `AutoHashMap` still exist; `std.StringArrayHashMap`/`AutoArrayHashMap` do not.\n- Auto maps reject slice and float keys; structs, tuples and arrays work.\n- Growing a container invalidates pointers and slices into it, silently.\n- Bit sets: `std.bit_set.Dynamic.initEmpty(gpa, n)`, `std.bit_set.Static(n)` = `.empty`; `set`, `unset`, `isSet`, `count`.\n- `BoundedArray`, `std.fifo` and generic linked lists are gone.\n\n## Sorting\n```zig\nstd.mem.sort(u32, items, {}, std.sort.asc(u32)); // stable; sortUnstable is faster\nstd.mem.sort([]const u8, names, {}, struct {\n    fn lt(_: void, a: []const u8, b: []const u8) bool {\n        return std.mem.lessThan(u8, a, b);\n    }\n}.lt);\nconst at = std.sort.lowerBound(u32, items, @as(u32, 3), cmp); // also upperBound, binarySearch\n// fn cmp(target: u32, item: u32) std.math.Order { return std.math.order(target, item); }\n```\n\n## Strings, parsing, formatting\n- `std.mem`: `splitScalar` (keeps empty fields, including one after a trailing separator), `splitSequence`, `tokenizeScalar`/`tokenizeAny` (skip empties), `trim`, `trimStart`, `trimEnd` (not trimLeft/Right), `find`, `findScalar` (`indexOf…` still works), `startsWith`, `eql`, `join`, `replaceOwned`.\n- `if (std.mem.cutScalar(u8, s, '=')) |kv|` gives `kv[0]`, `kv[1]`; also `cut`, `cutPrefix`.\n- Build: `try gpa.print(\"{d}\", .{x})` (allocated), `std.mem.print(&buf, …)`, `list.print(gpa, …)` on `ArrayList(u8)`. No `list.writer()`; use `var aw: std.Io.Writer.Allocating = .init(gpa)`, `&aw.writer`, `aw.written()`.\n- `std.fmt.parseInt(T, s, 10)` accepts `+5` and `1_0`, rejects spaces and `\\r`. `parseFloat` accepts `nan`, `1_0`, `0x10`.\n- Slices need `{s}` or `{any}`; optionals `{?d}`; enum and error names `{t}`; custom `pub fn format(self: T, w: *std.Io.Writer) std.Io.Writer.Error!void` needs `{f}`.\n- `{d:0>5}`, `{s:<8}`; runtime width: `print(\"{[v]d:>[n]}\", .{ .v = x, .n = width })`. Default alignment is right.\n- **Trap:** non-negative *signed* integers with a width print `+`: `{d:4}` of `@as(i32, 5)` is `  +5`. Cast to unsigned, or format to a buffer and pad with `{s:>4}`.\n- `{d:.2}` rounds the shortest decimal half away from zero (0.125 → 0.13, 2.675 → 2.68), unlike C.\n\n## Language\n- Arrays: `a ** b` is removed. `var a: [5]u8 = @splat(0);`, nested `@splat(@splat(0))`. `++` needs comptime-known lengths.\n- Removed: `usingnamespace`, `async`/`await`, `@Type` (use `@Int(.unsigned, 7)`), `errdefer |e|`, `void{}` (use `{}`), `std.meta.fields`.\n- `@backingInt(e)` and `@fromBackingInt(x)` replace `@intFromEnum`/`@enumFromInt` (which still work); `x` must already have the exact tag type.\n- `@trunc`, `@round`, `@floor`, `@ceil` convert float to int directly: `const i: i32 = @round(f);`.\n- `switch` state machines: `sw: switch (s) { .a => continue :sw .b, … }`.\n- Mutually recursive functions with inferred `!T` fail (\"dependency loop\"): write an explicit set, `error{Bad,OutOfMemory}!T`.\n\nCompile errors: unused locals, parameters, captures (`_ = x;`); `_ = x` when x is used; `var` never mutated; any local or parameter named like an outer local, a file-level declaration, a sibling method, or a primitive (`u8`, `i1`); `var x = 5` without a type; ignored non-void results; code after `return`; `==` or `switch` on strings (use `std.mem.eql`, `std.meta.stringToEnum`, `std.StaticStringMap`).\n\n## Integers\n- Arithmetic happens in the operand type, then converts: `const r: u64 = a32 * b32;` can panic. Write `@as(u64, a32) * b32`.\n- `@min(x, 255)` returns `u8`, so `@min(x, 255) + 1` can panic; annotate the result type.\n- `@intCast` needs a result type: `buf[@intCast(i)]` works, `buf[@as(usize, @intCast(i)) + 1]` otherwise.\n- Signed `/` and `%` are errors: `@divTrunc`, `@divFloor`, `@rem`, `@mod`. `@divCeil` is new.\n- Indices and `for (0..n)` need `usize`-compatible unsigned values; `usize` subtraction below 0 panics (`-|` saturates, `+%` wraps).\n- Shifts: `@as(u64, 1) << @intCast(n)`. `@abs` returns unsigned. Mixing `i64` and `u64` is an error.\n- Stack is about 8 MB: for deep recursion use `std.Thread.spawn(.{ .stack_size = 1 << 30 }, f, .{args})` then `.join()`; put big arrays in globals or on the heap.\n"
+  },
+  "system_prompts": {
+    "zig": "You are an expert Zig programmer taking part in a programming benchmark.\nWrite a complete, self-contained Zig program that solves the task.\n\nRules:\n- Read all input from standard input and write the answer to standard output, exactly in the specified format. Print nothing else to stdout.\n- Exit with status 0.\n- Use only the standard library.\n- Toolchain: Zig 0.17.1. The program is a single file `main.zig`, built and run with: `zig build-exe main.zig -O ReleaseSafe -femit-bin=prog && ./prog`.\n- Reply with exactly one fenced code block (```zig) that contains the whole file.\n\nReference for Zig 0.17.1:\n\n# Zig 0.17.1 reference (where it differs from 0.11–0.15)\n\n```zig\nconst std = @import(\"std\");\n\npub fn main(init: std.process.Init) !void {\n    const io = init.io;\n    const gpa = init.arena.allocator(); // freed at exit, no deinit needed\n\n    var rbuf: [64 * 1024]u8 = undefined;\n    var fr = std.Io.File.stdin().readerStreaming(io, &rbuf);\n    const input = try fr.interface.allocRemaining(gpa, .unlimited);\n\n    var wbuf: [64 * 1024]u8 = undefined;\n    var fw = std.Io.File.stdout().writerStreaming(io, &wbuf);\n    const out = &fw.interface; // pointer! copying the interface crashes\n\n    var lines = std.mem.tokenizeAny(u8, input, \"\\r\\n\");\n    while (lines.next()) |line| try out.print(\"{s}\\n\", .{line});\n    try out.flush(); // also before std.process.exit or returning an error\n}\n```\n\n## I/O\n- `std.io`, `std.fs.File`, `getStdOut`, `GeneralPurposeAllocator`, `process.argsAlloc` are gone. I/O calls take `io`. Args: `try init.minimal.args.toSlice(gpa)`.\n- Use the `…Streaming` variants: plain `.reader`/`.writer` use file offsets and misbehave on redirected, shared files.\n- Pass writers as `w: *std.Io.Writer`. Methods: `print`, `writeAll`, `writeByte`, `splatByteAll(c, n)`.\n- Line by line: `while (try r.takeDelimiter('\\n')) |line|` with `r = &fr.interface`; lines longer than the buffer give `error.StreamTooLong`. `takeDelimiterExclusive` does not consume the delimiter.\n- `init.gpa` in ReleaseSafe is a checking allocator: about 10x slower for alloc/free churn, reports leaks on stderr. Prefer the arena; `std.heap.smp_allocator` if memory must be reused.\n\n## Containers: allocator goes to each call, init with `.empty`\n```zig\nvar list: std.ArrayList(u32) = .empty; // not .init(gpa), not .{}\ntry list.append(gpa, 1);\ntry list.appendSlice(gpa, &.{ 2, 3 });\nconst popped: ?u32 = list.pop(); // optional; also list.last()\nconst owned: []u32 = try list.toOwnedSlice(gpa);\n\nvar map: std.StringHashMapUnmanaged(u32) = .empty; // or std.AutoHashMapUnmanaged(K, V)\nconst e = try map.getOrPut(gpa, \"key\"); // keys are not copied\nif (!e.found_existing) e.value_ptr.* = 0;\ne.value_ptr.* += 1;\n\nvar omap: std.array_hash_map.String(u32) = .empty; // or .Auto(K, V); insertion order\ntry omap.put(gpa, \"k\", 1);\nfor (omap.keys(), omap.values()) |k, v| try out.print(\"{s}={d}\\n\", .{ k, v });\n_ = omap.swapRemove(\"k\"); // or orderedRemove, O(n)\n\nvar heap: std.PriorityQueue(u32, void, order) = .empty; // with context: .initContext(ctx)\ntry heap.push(gpa, 5); // was add\nwhile (heap.pop()) |x| try out.print(\"{d}\\n\", .{x}); // was removeOrNull\n\nvar dq: std.Deque(u32) = .empty;\ntry dq.pushBack(gpa, 1); // pushFront, popBack, front, back, at(i), len\n_ = dq.popFront();\n// fn order(_: void, a: u32, b: u32) std.math.Order { return std.math.order(a, b); }\n```\n- **Trap:** deletion tombstones in `HashMap`s (Auto/String, managed or not) are never reclaimed at steady size. With many interleaved `remove`/`put`, operations become 100x+ slower. Use `array_hash_map` with `swapRemove`, or call `map.rehash(std.hash_map.AutoContext(K){})` (managed: `map.rehash()`) every ~capacity/4 removals.\n- Managed `std.StringHashMap(V).init(gpa)` and `AutoHashMap` still exist; `std.StringArrayHashMap`/`AutoArrayHashMap` do not.\n- Auto maps reject slice and float keys; structs, tuples and arrays work.\n- Growing a container invalidates pointers and slices into it, silently.\n- Bit sets: `std.bit_set.Dynamic.initEmpty(gpa, n)`, `std.bit_set.Static(n)` = `.empty`; `set`, `unset`, `isSet`, `count`.\n- `BoundedArray`, `std.fifo` and generic linked lists are gone.\n\n## Sorting\n```zig\nstd.mem.sort(u32, items, {}, std.sort.asc(u32)); // stable; sortUnstable is faster\nstd.mem.sort([]const u8, names, {}, struct {\n    fn lt(_: void, a: []const u8, b: []const u8) bool {\n        return std.mem.lessThan(u8, a, b);\n    }\n}.lt);\nconst at = std.sort.lowerBound(u32, items, @as(u32, 3), cmp); // also upperBound, binarySearch\n// fn cmp(target: u32, item: u32) std.math.Order { return std.math.order(target, item); }\n```\n\n## Strings, parsing, formatting\n- `std.mem`: `splitScalar` (keeps empty fields, including one after a trailing separator), `splitSequence`, `tokenizeScalar`/`tokenizeAny` (skip empties), `trim`, `trimStart`, `trimEnd` (not trimLeft/Right), `find`, `findScalar` (`indexOf…` still works), `startsWith`, `eql`, `join`, `replaceOwned`.\n- `if (std.mem.cutScalar(u8, s, '=')) |kv|` gives `kv[0]`, `kv[1]`; also `cut`, `cutPrefix`.\n- Build: `try gpa.print(\"{d}\", .{x})` (allocated), `std.mem.print(&buf, …)`, `list.print(gpa, …)` on `ArrayList(u8)`. No `list.writer()`; use `var aw: std.Io.Writer.Allocating = .init(gpa)`, `&aw.writer`, `aw.written()`.\n- `std.fmt.parseInt(T, s, 10)` accepts `+5` and `1_0`, rejects spaces and `\\r`. `parseFloat` accepts `nan`, `1_0`, `0x10`.\n- Slices need `{s}` or `{any}`; optionals `{?d}`; enum and error names `{t}`; custom `pub fn format(self: T, w: *std.Io.Writer) std.Io.Writer.Error!void` needs `{f}`.\n- `{d:0>5}`, `{s:<8}`; runtime width: `print(\"{[v]d:>[n]}\", .{ .v = x, .n = width })`. Default alignment is right.\n- **Trap:** non-negative *signed* integers with a width print `+`: `{d:4}` of `@as(i32, 5)` is `  +5`. Cast to unsigned, or format to a buffer and pad with `{s:>4}`.\n- `{d:.2}` rounds the shortest decimal half away from zero (0.125 → 0.13, 2.675 → 2.68), unlike C.\n\n## Language\n- Arrays: `a ** b` is removed. `var a: [5]u8 = @splat(0);`, nested `@splat(@splat(0))`. `++` needs comptime-known lengths.\n- Removed: `usingnamespace`, `async`/`await`, `@Type` (use `@Int(.unsigned, 7)`), `errdefer |e|`, `void{}` (use `{}`), `std.meta.fields`.\n- `@backingInt(e)` and `@fromBackingInt(x)` replace `@intFromEnum`/`@enumFromInt` (which still work); `x` must already have the exact tag type.\n- `@trunc`, `@round`, `@floor`, `@ceil` convert float to int directly: `const i: i32 = @round(f);`.\n- `switch` state machines: `sw: switch (s) { .a => continue :sw .b, … }`.\n- Mutually recursive functions with inferred `!T` fail (\"dependency loop\"): write an explicit set, `error{Bad,OutOfMemory}!T`.\n\nCompile errors: unused locals, parameters, captures (`_ = x;`); `_ = x` when x is used; `var` never mutated; any local or parameter named like an outer local, a file-level declaration, a sibling method, or a primitive (`u8`, `i1`); `var x = 5` without a type; ignored non-void results; code after `return`; `==` or `switch` on strings (use `std.mem.eql`, `std.meta.stringToEnum`, `std.StaticStringMap`).\n\n## Integers\n- Arithmetic happens in the operand type, then converts: `const r: u64 = a32 * b32;` can panic. Write `@as(u64, a32) * b32`.\n- `@min(x, 255)` returns `u8`, so `@min(x, 255) + 1` can panic; annotate the result type.\n- `@intCast` needs a result type: `buf[@intCast(i)]` works, `buf[@as(usize, @intCast(i)) + 1]` otherwise.\n- Signed `/` and `%` are errors: `@divTrunc`, `@divFloor`, `@rem`, `@mod`. `@divCeil` is new.\n- Indices and `for (0..n)` need `usize`-compatible unsigned values; `usize` subtraction below 0 panics (`-|` saturates, `+%` wraps).\n- Shifts: `@as(u64, 1) << @intCast(n)`. `@abs` returns unsigned. Mixing `i64` and `u64` is an error.\n- Stack is about 8 MB: for deep recursion use `std.Thread.spawn(.{ .stack_size = 1 << 30 }, f, .{args})` then `.join()`; put big arrays in globals or on the heap.\n"
+  }
+}

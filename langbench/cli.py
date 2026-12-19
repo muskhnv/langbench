@@ -32,6 +32,16 @@ def cmd_build_tests(a: argparse.Namespace) -> int:
     return 0
 
 
+def _references(args: list[str]) -> dict[str, str]:
+    out = {}
+    for arg in args:
+        lang, sep, path = arg.partition("=")
+        if not sep or lang in out:
+            raise SystemExit(f"--notes takes LANG=FILE, once per language: {arg!r}")
+        out[lang] = Path(path).read_text(encoding="utf-8")
+    return out
+
+
 def cmd_run(a: argparse.Namespace) -> int:
     if a.resume:
         # Everything except --jobs comes from the original run, so the resumed samples are comparable.
@@ -41,6 +51,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         models = [make_model(s["spec"], s["effort"]) for s in specs]
         task_sel, lang_sel = ",".join(cfg["tasks"]), ",".join(cfg["languages"])
         samples, max_attempts = cfg["samples"], cfg["max_attempts"]
+        references = cfg.get("language_references", {})
     else:
         if not a.model:
             raise SystemExit("--model is required (or --resume RUN_DIR)")
@@ -53,11 +64,12 @@ def cmd_run(a: argparse.Namespace) -> int:
         specs = [{"spec": m, "effort": a.effort} for m in names]
         models = [make_model(s["spec"], s["effort"]) for s in specs]
         task_sel, lang_sel, samples, max_attempts = a.tasks, a.lang, a.samples, a.max_attempts
+        references = _references(a.notes)
     if a.jobs < 1:
         raise SystemExit("--jobs must be at least 1")
     out, problem = runner.run(
         tasks=tasks.load_all(task_sel),
-        langs=languages.get(lang_sel),
+        langs=languages.with_references(languages.get(lang_sel), references),
         models=models,
         samples=samples,
         max_attempts=max_attempts,
@@ -108,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--samples", type=int, default=3, help="independent samples per (task, lang, model)")
     r.add_argument("--max-attempts", type=int, default=3, help="1 = no feedback; N = up to N-1 repair rounds")
     r.add_argument("--effort", default="high", help="Claude effort level (low|medium|high|xhigh|max), '' for model default")
+    r.add_argument("--notes", action="append", default=[], metavar="LANG=FILE",
+                   help="append a reference sheet to that language's system prompt (recorded in config.json)")
     r.add_argument("--jobs", type=int, default=4, help="samples running in parallel")
     r.add_argument("--out", default=str(tasks.ROOT / "results"))
     r.add_argument("--label", default=None, help="suffix for the run directory name")

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">
+<rect width="1200" height="900" fill="#ffffff"/>
+<text x="60" y="78" font-size="42" fill="#191919" font-weight="700" text-anchor="start">Of five compiled languages,</text>
+<text x="60" y="130" font-size="42" fill="#191919" font-weight="700" text-anchor="start">Claude spent the fewest tokens on Go</text>
+<text x="60" y="180" font-size="28" fill="#666666" font-weight="400" text-anchor="start">Output tokens for the same 16 programs, retries included (Go = 1x)</text>
+<rect x="60" y="208" width="24" height="24" rx="4" fill="#257de0"/>
+<text x="94" y="230" font-size="28" fill="#191919" font-weight="400" text-anchor="start">Haiku 5.5</text>
+<rect x="270" y="208" width="24" height="24" rx="4" fill="#f47230"/>
+<text x="304" y="230" font-size="28" fill="#191919" font-weight="400" text-anchor="start">Opus 5.5</text>
+<text x="278" y="296" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Go</text>
+<text x="278" y="327" font-size="24" fill="#666666" font-weight="400" text-anchor="end">96/96 first try</text>
+<path fill="#257de0" d="M300 262h247.3a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-247.3z"/>
+<text x="565.3" y="290" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.0x</text>
+<path fill="#f47230" d="M300 301h247.3a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-247.3z"/>
+<text x="565.3" y="329" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.0x</text>
+<text x="278" y="402" font-size="32" fill="#191919" font-weight="600" text-anchor="end">C++</text>
+<text x="278" y="433" font-size="24" fill="#666666" font-weight="400" text-anchor="end">94/96 first try</text>
+<path fill="#257de0" d="M300 368h307.5a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-307.5z"/>
+<text x="625.5" y="396" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.2x</text>
+<path fill="#f47230" d="M300 407h300.5a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-300.5z"/>
+<text x="618.5" y="435" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.2x</text>
+<text x="278" y="508" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Rust</text>
+<text x="278" y="539" font-size="24" fill="#666666" font-weight="400" text-anchor="end">89/96 first try</text>
+<path fill="#257de0" d="M300 474h335.2a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-335.2z"/>
+<text x="653.2" y="502" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.3x</text>
+<path fill="#f47230" d="M300 513h367.2a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-367.2z"/>
+<text x="685.2" y="541" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.5x</text>
+<text x="278" y="614" font-size="32" fill="#191919" font-weight="600" text-anchor="end">C</text>
+<text x="278" y="645" font-size="24" fill="#666666" font-weight="400" text-anchor="end">90/96 first try</text>
+<path fill="#257de0" d="M300 580h462.1a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-462.1z"/>
+<text x="780.1" y="608" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.8x</text>
+<path fill="#f47230" d="M300 619h431.9a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-431.9z"/>
+<text x="749.9" y="647" font-size="28" fill="#191919" font-weight="400" text-anchor="start">1.7x</text>
+<text x="278" y="720" font-size="32" fill="#191919" font-weight="600" text-anchor="end">Zig 0.17</text>
+<text x="278" y="751" font-size="24" fill="#666666" font-weight="400" text-anchor="end">51/96 first try</text>
+<path fill="#257de0" d="M300 686h694.1a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-694.1z"/>
+<text x="1012.1" y="714" font-size="28" fill="#191919" font-weight="400" text-anchor="start">2.8x</text>
+<path fill="#f47230" d="M300 725h731.4a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-731.4z"/>
+<text x="1049.4" y="753" font-size="28" fill="#191919" font-weight="400" text-anchor="start">2.9x</text>
+<path d="M300 256V770" stroke="#d9d9d9" stroke-width="2"/>
+<text x="60" y="824" font-size="24" fill="#191919" font-weight="400" text-anchor="start">Without the one big-integer task, C++ is at 1.0x: a tie with Go.</text>
+<text x="60" y="862" font-size="24" fill="#666666" font-weight="400" text-anchor="start">First try: both models together. Replies over 64k tokens count as misses: 5 of C's 6.</text>
+</svg>

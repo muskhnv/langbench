@@ -106,6 +106,22 @@ So the release explains most of the gap, not all of it. 15 first attempts still 
 
 We ran only Haiku on 0.15.2. Opus's recorded first attempts go from 43 to 46 of 48 when rebuilt with it. The replay reports for 0.14.1, 0.15.2 and 0.16.0 are next to the main run's data.
 
+### Does a two-page reference sheet help?
+
+Yes. The same run on Zig 0.17.1, with a [974-word sheet](notes/zig-0.17.md) about the current Zig appended to the system prompt (`--notes zig=notes/zig-0.17.md`):
+
+| Haiku 5.5 | pass@1 | solved@3 |
+|---|---|---|
+| Zig 0.17.1, no sheet | 17% (9–30) | 94% |
+| Zig 0.15.2, no sheet | 69% (55–80) | 98% |
+| Zig 0.17.1, with the sheet | 77% (63–87) | 100% |
+
+The sheet was written by a separate Claude session that was told not to look at this repository: it got no tasks, results or earlier failures, only the job of covering Zig 0.17 for command-line programs. It was fixed before the run, and the run was done once. The difference between 69% and 77% is within noise; the one between 17% and 77% is not.
+
+Of the 11 first attempts that still failed, 6 hit the token cap. Three did something the sheet says is an error (`**`, or `/` on signed integers), and 2 printed signed numbers with a `+`, a trap the sheet also names. So a sheet in the prompt helps a lot but is not always followed. Data: [results/20261219-100034-haiku-zig0.17-notes](results/20261219-100034-haiku-zig0.17-notes/).
+
+This shows that a sheet can update a model on a language it mostly knows. It does not show that a model can learn an unknown language this way.
+
 ### Limits
 
 - 16 single-file stdin/stdout tasks. This says nothing about large codebases, third-party libraries or editing existing code.
@@ -180,7 +196,7 @@ langbench run --model claude-opus-5-5 --lang python,go,rust,c,cpp,zig --samples 
 langbench report results/<run-dir>
 ```
 
-Useful flags: `--tasks parsing,graphs` (ids or tags), `--effort low|medium|high|xhigh|max`, `--jobs 8`, `--label my-run`.
+Useful flags: `--tasks parsing,graphs` (ids or tags), `--effort low|medium|high|xhigh|max`, `--notes zig=FILE` (append a reference sheet to one language's prompt), `--jobs 8`, `--label my-run`.
 
 If a run is interrupted (Ctrl-C, network, rate limits), continue it with `langbench run --resume results/<run-dir>`: finished samples are kept, API errors and unfinished samples run again, and the toolchain versions must match the original run.
 

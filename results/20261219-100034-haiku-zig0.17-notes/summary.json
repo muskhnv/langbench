@@ -1,0 +1,152 @@
+{
+  "overall": [
+    {
+      "model": "claude-haiku-5-5@high",
+      "lang": "zig",
+      "n": 48,
+      "pass@1": 0.7708333333333334,
+      "pass@1_ci95": [
+        0.6346046409154885,
+        0.8669230897101096
+      ],
+      "solved@3": 1.0,
+      "solved@3_ci95": [
+        0.9258973488472576,
+        0.9999999999999999
+      ],
+      "avg_attempts_when_solved": 1.2708333333333333,
+      "first_attempt": {
+        "pass": 37,
+        "wrong_answer": 2,
+        "compile_error": 3,
+        "truncated": 6
+      },
+      "avg_output_tokens": 20272.6875,
+      "excluded": 0
+    }
+  ],
+  "errors": {
+    "zig": {
+      "compile": {
+        "other": 2,
+        "syntax": 1,
+        "unused": 1
+      },
+      "runtime": {}
+    }
+  },
+  "tasks": {
+    "01-word-freq": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "02-brackets": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "03-expr-eval": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "04-grid-paths": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "05-lru-cache": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "06-intervals": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "07-bank-ledger": {
+      "zig": {
+        "first_try": 1,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "08-csv-stats": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "09-topo-order": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "10-big-multiply": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "11-mini-interp": {
+      "zig": {
+        "first_try": 0,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "12-regex": {
+      "zig": {
+        "first_try": 2,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "13-json-canon": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "14-fs-tree": {
+      "zig": {
+        "first_try": 3,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "15-rational-calc": {
+      "zig": {
+        "first_try": 0,
+        "solved": 3,
+        "n": 3
+      }
+    },
+    "16-calendar": {
+      "zig": {
+        "first_try": 1,
+        "solved": 3,
+        "n": 3
+      }
+    }
+  }
+}
